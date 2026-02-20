@@ -36,7 +36,7 @@ export function Sidebar() {
       >
         <div className="h-full px-4 py-6">
           <div className="mb-8">
-            <h1 className="text-xl font-bold text-primary">农业溯源系统</h1>
+            <h1 className="text-xl font-bold text-primary">特色农业溯源系统</h1>
             <p className="text-sm text-muted-foreground mt-1">Agricultural Traceability</p>
           </div>
           <nav className="space-y-2">

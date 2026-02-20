@@ -1,4 +1,6 @@
 export type ProductType = "wheat" | "egg"
+/** 中国特麦按颜色区分：红、黑、绿、紫、咖啡、白 */
+export type WheatColor = "red" | "black" | "green" | "purple" | "brown" | "white"
 export type BatchStatus = "normal" | "warning" | "recall"
 export type RiskLevel = "low" | "medium" | "high"
 export type TraceStage = "origin" | "input" | "harvest" | "process" | "qc" | "storage" | "transport" | "sale"
@@ -23,6 +25,8 @@ export interface ProductBatch {
   id: string
   traceCode: string
   type: ProductType
+  /** 小麦批次按颜色区分，仅 type===wheat 时有值 */
+  wheatColor?: WheatColor
   name: string
   origin: Location
   ownerEntity: OwnerEntity

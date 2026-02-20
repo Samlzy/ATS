@@ -56,7 +56,7 @@ export default function AnalyticsPage() {
         <Tabs value={productType} onValueChange={setProductType}>
           <TabsList>
             <TabsTrigger value="all">全部</TabsTrigger>
-            <TabsTrigger value="wheat">小麦</TabsTrigger>
+            <TabsTrigger value="wheat">中国特麦</TabsTrigger>
             <TabsTrigger value="egg">鸡蛋</TabsTrigger>
           </TabsList>
         </Tabs>

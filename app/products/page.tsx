@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Eye, Download, QrCode } from "lucide-react"
-import { formatDate } from "@/lib/utils"
+import { formatDate, getProductTypeLabel } from "@/lib/utils"
 import { ProductBatch } from "@/lib/types"
 import Link from "next/link"
 
@@ -45,7 +45,7 @@ function ProductsPageContent() {
     const headers = ["批次号", "产品类型", "产地", "生产日期", "当前环节", "状态", "风险等级"]
     const rows = batches.map((b) => [
       b.traceCode,
-      b.type === "wheat" ? "小麦" : "鸡蛋",
+      getProductTypeLabel(b),
       `${b.origin.province}${b.origin.city}`,
       formatDate(b.dates.producedAt),
       b.currentStage,
@@ -111,7 +111,7 @@ function ProductsPageContent() {
           <Tabs value={type} onValueChange={setType}>
             <TabsList>
               <TabsTrigger value="all">全部</TabsTrigger>
-              <TabsTrigger value="wheat">小麦</TabsTrigger>
+              <TabsTrigger value="wheat">中国特麦</TabsTrigger>
               <TabsTrigger value="egg">鸡蛋</TabsTrigger>
             </TabsList>
           </Tabs>
@@ -190,7 +190,7 @@ function ProductsPageContent() {
                 {batches.map((batch) => (
                   <TableRow key={batch.id}>
                     <TableCell className="font-mono text-sm">{batch.traceCode}</TableCell>
-                    <TableCell>{batch.type === "wheat" ? "小麦" : "鸡蛋"}</TableCell>
+                    <TableCell>{getProductTypeLabel(batch)}</TableCell>
                     <TableCell>
                       {batch.origin.province}
                       {batch.origin.city}

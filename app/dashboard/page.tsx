@@ -26,7 +26,7 @@ import {
 } from "recharts"
 import { formatDateTime } from "@/lib/utils"
 
-const COLORS = ["#3b82f6", "#60a5fa", "#93c5fd"]
+const COLORS = ["#dc2626", "#1f2937", "#16a34a", "#7c3aed", "#78350f", "#f8fafc", "#3b82f6"]
 
 export default function DashboardPage() {
   const [data, setData] = useState<any>(null)
@@ -161,7 +161,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>产品类型占比</CardTitle>
-            <CardDescription>小麦 vs 鸡蛋</CardDescription>
+            <CardDescription>中国特麦 vs 鸡蛋</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>

@@ -1,4 +1,7 @@
-import { ProductBatch, TraceEvent, AlertEvent, ProductType, TraceStage } from "@/lib/types"
+import { ProductBatch, TraceEvent, AlertEvent, ProductType, TraceStage, WheatColor } from "@/lib/types"
+import { WHEAT_COLOR_LABELS } from "@/lib/utils"
+
+const WHEAT_COLORS: WheatColor[] = ["red", "black", "green", "purple", "brown", "white"]
 
 // 中国省份和城市数据
 const provinces = ["河南省", "山东省", "河北省", "江苏省", "安徽省", "湖北省", "湖南省", "四川省"]
@@ -59,17 +62,20 @@ function generateBatch(index: number, type: ProductType): ProductBatch {
   const riskLevels: Array<"low" | "medium" | "high"> = ["low", "low", "medium", "medium", "high"]
   const riskLevel = status === "normal" ? riskLevels[0] : riskLevels[Math.floor(Math.random() * riskLevels.length)]
 
-  const name = type === "wheat" 
-    ? `优质小麦 ${province}${city}${index}号批次`
+  const wheatColor = type === "wheat" ? WHEAT_COLORS[index % WHEAT_COLORS.length] : undefined
+  const colorLabel = wheatColor ? WHEAT_COLOR_LABELS[wheatColor] : ""
+  const name = type === "wheat"
+    ? `中国特麦（${colorLabel}） ${province}${city}${index}号批次`
     : `新鲜鸡蛋 ${province}${city}${index}号批次`
 
   return {
     id: `batch-${index}`,
     traceCode: generateTraceCode(type, index),
     type,
+    ...(type === "wheat" && wheatColor ? { wheatColor } : {}),
     name,
     origin: {
-      name: type === "wheat" ? `${province}${city}小麦种植基地` : `${province}${city}养鸡场`,
+      name: type === "wheat" ? `${province}${city}中国特麦种植基地` : `${province}${city}养鸡场`,
       province,
       city,
       address: `${province}${city}${Math.floor(Math.random() * 100) + 1}号`,
@@ -225,7 +231,7 @@ export function generateMockData() {
   const batches: ProductBatch[] = []
   const traceEvents: TraceEvent[] = []
   
-  // 生成12个小麦批次和12个鸡蛋批次
+  // 生成12个中国特麦批次（红/黑/绿/紫/咖啡/白）和12个鸡蛋批次
   for (let i = 1; i <= 24; i++) {
     const type: ProductType = i <= 12 ? "wheat" : "egg"
     const batch = generateBatch(i, type)

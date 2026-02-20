@@ -2,6 +2,7 @@
  * 静态数据层：与 API 路由返回相同结构，用于 GitHub Pages 等纯静态部署（无 Node 服务）。
  */
 import { mockData } from "@/data/mock-data"
+import { getProductTypeLabel } from "@/lib/utils"
 
 export function getSummaryData() {
   const { batches, traceEvents, alerts } = mockData
@@ -34,7 +35,17 @@ export function getSummaryData() {
     shipped: Math.round(values.shipped),
   }))
 
-  const wheatCount = batches.filter(b => b.type === "wheat").length
+  const wheatByColor: Record<string, number> = {}
+  const WHEAT_COLORS = ["red", "black", "green", "purple", "brown", "white"] as const
+  const WHEAT_COLOR_NAMES: Record<string, string> = {
+    red: "红", black: "黑", green: "绿", purple: "紫", brown: "咖啡", white: "白",
+  }
+  batches.forEach(b => {
+    if (b.type === "wheat") {
+      const c = b.wheatColor || "red"
+      wheatByColor[c] = (wheatByColor[c] || 0) + 1
+    }
+  })
   const eggCount = batches.filter(b => b.type === "egg").length
   const stageQcRates = { origin: 0.95, process: 0.92, storage: 0.88, transport: 0.90 }
   const recentAlerts = alerts
@@ -45,9 +56,17 @@ export function getSummaryData() {
       return {
         ...alert,
         batchCode: batch.traceCode,
-        productType: batch.type === "wheat" ? "小麦" : "鸡蛋",
+        productType: getProductTypeLabel(batch),
       }
     })
+
+  const productDistribution = [
+    ...WHEAT_COLORS.filter(c => (wheatByColor[c] || 0) > 0).map(c => ({
+      name: `中国特麦（${WHEAT_COLOR_NAMES[c]}）`,
+      value: wheatByColor[c] || 0,
+    })),
+    { name: "鸡蛋", value: eggCount },
+  ]
 
   return {
     kpi: {
@@ -57,10 +76,7 @@ export function getSummaryData() {
       alertCount,
     },
     trendData,
-    productDistribution: [
-      { name: "小麦", value: wheatCount },
-      { name: "鸡蛋", value: eggCount },
-    ],
+    productDistribution,
     qcByStage: Object.entries(stageQcRates).map(([stage, rate]) => ({
       stage: stage === "origin" ? "产地" : stage === "process" ? "加工" : stage === "storage" ? "仓储" : "运输",
       rate: Number(rate.toFixed(2)),

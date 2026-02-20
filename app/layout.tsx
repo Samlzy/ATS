@@ -7,7 +7,7 @@ import { Header } from "@/components/layout/header"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "农业产品溯源系统",
+  title: "特色农业溯源系统",
   description: "Agricultural Traceability System",
 }
 

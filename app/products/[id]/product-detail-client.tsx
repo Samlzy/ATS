@@ -23,7 +23,7 @@ import {
   FlaskConical,
   Sprout,
 } from "lucide-react"
-import { formatDate, formatDateTime } from "@/lib/utils"
+import { formatDate, formatDateTime, getProductTypeLabel } from "@/lib/utils"
 import { ProductBatch, TraceEvent } from "@/lib/types"
 import dynamic from "next/dynamic"
 
@@ -161,7 +161,7 @@ export default function ProductDetailClient({ id }: { id: string }) {
               <Package className="h-5 w-5 text-muted-foreground" />
               <div>
                 <p className="text-sm text-muted-foreground">产品类型</p>
-                <p className="font-medium">{batch.type === "wheat" ? "小麦" : "鸡蛋"}</p>
+                <p className="font-medium">{getProductTypeLabel(batch)}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">

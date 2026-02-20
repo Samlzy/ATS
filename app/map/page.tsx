@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { getMapNodesData, getBatchesData } from "@/data/static-api"
+import { getProductTypeLabel } from "@/lib/utils"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -96,7 +97,7 @@ export default function MapPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">全部</SelectItem>
-                    <SelectItem value="wheat">小麦</SelectItem>
+                    <SelectItem value="wheat">中国特麦</SelectItem>
                     <SelectItem value="egg">鸡蛋</SelectItem>
                   </SelectContent>
                 </Select>
@@ -217,7 +218,7 @@ export default function MapPage() {
                           <div className="flex-1 min-w-0">
                             <p className="font-mono text-xs truncate">{batch.traceCode}</p>
                             <p className="text-xs text-muted-foreground">
-                              {batch.type === "wheat" ? "小麦" : "鸡蛋"}
+                              {getProductTypeLabel(batch)}
                             </p>
                           </div>
                         </div>
